@@ -1,8 +1,8 @@
 export const About = () => {
   return (
-    <div>
+    <main>
       <h1>About</h1>
       <p>About Einico AB</p>
-    </div>
+    </main>
   );
 };
