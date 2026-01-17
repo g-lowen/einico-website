@@ -16,27 +16,10 @@ export const Footer = () => {
         maxWidth="lg"
         sx={{ display: "flex", flexDirection: "column", gap: 4 }}
       >
-        <Grid container spacing={4}>
+        <Grid container spacing={4} justifyContent="space-around">
           <FooterInfoColumn
             title="Einico AB"
             content="Expert consulting services to drive growth and innovation."
-          />
-
-          <FooterLinkColumn
-            title="Services"
-            links={[
-              { label: "Strategic Planning", href: "#" },
-              { label: "Digital Transformation", href: "#" },
-              { label: "Process Optimization", href: "#" },
-            ]}
-          />
-
-          <FooterLinkColumn
-            title="Company"
-            links={[
-              { label: "About Us", href: "/about" },
-              { label: "Contact", href: "#" },
-            ]}
           />
 
           <FooterLinkColumn

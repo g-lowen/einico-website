@@ -9,7 +9,7 @@ export const Hero = ({ title, subtitle }: HeroProps) => {
   return (
     <Box
       sx={{
-        paddingBlock: 8,
+        paddingTop: { xs: 4, md: 8 },
         textAlign: "center",
       }}
     >

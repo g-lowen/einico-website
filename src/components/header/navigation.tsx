@@ -14,7 +14,7 @@ import {
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
-const navItems = ["Home", "About"];
+const navItems = ["Home", "Contact"];
 
 export const Navigation = () => {
   return (

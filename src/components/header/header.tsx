@@ -4,7 +4,7 @@ import { Navigation } from "./navigation";
 
 export const Header = () => {
   return (
-    <AppBar color="inherit" position="sticky">
+    <AppBar color="inherit" position="static" elevation={0}>
       <Toolbar sx={{ display: "flex" }}>
         <Navigation />
         <Box sx={{ flex: 1, display: "flex", justifyContent: "center" }}>
