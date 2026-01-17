@@ -1,0 +1,23 @@
+import { Typography, Grid } from "@mui/material";
+
+interface FooterInfoColumnProps {
+  title: string;
+  content: string | string[];
+}
+
+export const FooterInfoColumn = ({ title, content }: FooterInfoColumnProps) => {
+  const lines = Array.isArray(content) ? content : [content];
+
+  return (
+    <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+      <Typography variant="h6" gutterBottom fontWeight="bold">
+        {title}
+      </Typography>
+      {lines.map((line, index) => (
+        <Typography key={index} variant="body2" color="grey.400">
+          {line}
+        </Typography>
+      ))}
+    </Grid>
+  );
+};
