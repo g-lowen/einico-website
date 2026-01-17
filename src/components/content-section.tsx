@@ -4,21 +4,36 @@ interface ContentSectionProps {
   title?: string;
   description?: string[];
   imagePosition?: "left" | "right";
+  image?: {
+    url: string;
+    alt: string;
+  };
 }
 
 export const ContentSection = ({
   title,
   description,
   imagePosition,
+  image,
 }: ContentSectionProps) => {
   const hasTextLayout = imagePosition !== undefined;
   const isImageLeft = imagePosition === "left";
 
-  const imageBox = (
+  const imageBox = image ? (
     <Grid size={{ xs: 12, md: hasTextLayout ? 6 : 12 }}>
-      <ImagePlaceholder />
+      <Box
+        component="img"
+        src={image.url}
+        alt={image.alt}
+        sx={{
+          width: "100%",
+          height: 300,
+          objectFit: "cover",
+          borderRadius: 2,
+        }}
+      />
     </Grid>
-  );
+  ) : null;
 
   const textContent = hasTextLayout ? (
     <Grid size={{ xs: 12, md: 6 }}>
@@ -35,7 +50,7 @@ export const ContentSection = ({
     </Grid>
   ) : null;
 
-  return (
+  return hasTextLayout ? (
     <Container maxWidth="lg" sx={{ paddingBlock: 8 }}>
       <Grid
         container
@@ -47,25 +62,7 @@ export const ContentSection = ({
         {textContent}
       </Grid>
     </Container>
-  );
-};
-
-const ImagePlaceholder = () => {
-  return (
-    <Box
-      sx={{
-        width: "100%",
-        height: 300,
-        bgcolor: "grey.200",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        borderRadius: 2,
-      }}
-    >
-      <Typography variant="h6" color="black">
-        Image Placeholder
-      </Typography>
-    </Box>
+  ) : (
+    <Box sx={{ paddingBlock: 8 }}>{imageBox}</Box>
   );
 };
