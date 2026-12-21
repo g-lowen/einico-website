@@ -9,12 +9,14 @@ import {
 } from "@mui/material";
 import { Hero } from "./hero";
 import { useText } from "../i18n";
+import { PageMeta } from "./page-meta";
 
 export const Contact = () => {
-  const { contact: text, company } = useText();
+  const { contact: text, company, meta } = useText();
 
   return (
     <>
+      <PageMeta title={meta.contact.title} description={meta.contact.description} />
       <Hero title={text.hero.title} subtitle={text.hero.subtitle} />
 
       <Container maxWidth="lg" sx={{ paddingBlock: { xs: 4, md: 8 } }}>

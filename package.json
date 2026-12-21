@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "images": "node scripts/optimize-images.mjs"
+    "images": "node scripts/optimize-images.mjs",
+    "og-image": "node scripts/create-og-image.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

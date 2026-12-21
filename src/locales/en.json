@@ -1,4 +1,23 @@
 {
+  "meta": {
+    "siteName": "Einico AB",
+    "home": {
+      "title": "Einico AB – Process consulting for pulp & paper and biorefineries",
+      "description": "Einico AB provides advisory services to wood pulping industries and biorefineries, built on 42 years of experience in biomass refining."
+    },
+    "services": {
+      "title": "Services – Einico AB",
+      "description": "Basic engineering services for pulp & paper mills and biorefineries: chemical balances, condensate treatment, heat recovery, by-products, risk analysis (HAZOP, ATEX) and feasibility studies."
+    },
+    "contact": {
+      "title": "Contact – Einico AB",
+      "description": "Get in touch with Einico AB about advisory and engineering services for pulp & paper mills and biorefineries."
+    },
+    "notFound": {
+      "title": "Page not found – Einico AB",
+      "description": "The page you're looking for doesn't exist."
+    }
+  },
   "nav": {
     "home": "Home",
     "services": "Services",

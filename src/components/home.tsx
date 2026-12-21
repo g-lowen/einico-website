@@ -2,14 +2,16 @@ import { Hero } from "./hero";
 import { ContentSection } from "./content-section";
 import { Box } from "@mui/material";
 import { useText } from "../i18n";
+import { PageMeta } from "./page-meta";
 
 export const Home = () => {
-  const text = useText().home;
+  const { home: text, meta } = useText();
 
   return (
     <Box
       sx={{ display: "flex", flexDirection: "column", gap: { xs: 4, md: 12 } }}
     >
+      <PageMeta title={meta.home.title} description={meta.home.description} />
       <Hero title={text.hero.title} subtitle={text.hero.subtitle} />
 
       <ContentSection
