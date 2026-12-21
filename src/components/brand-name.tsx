@@ -16,7 +16,7 @@ interface BrandNameProps {
 }
 
 /**
- * Renders the text with every "Einico" in the brand yellow.
+ * Renders the text with every "Einico" in the brand yellow and in capitals.
  * Only for dark backgrounds, such as the footer.
  */
 export const BrandName = ({ text }: BrandNameProps) => (
@@ -24,7 +24,7 @@ export const BrandName = ({ text }: BrandNameProps) => (
     {text.split(BRAND_PATTERN).map((part, index) =>
       // split with a capture group puts the matches at odd indices.
       index % 2 === 1 ? (
-        <Box key={index} component="span" sx={{ color: BRAND_YELLOW }}>
+        <Box key={index} component="span" sx={{ color: BRAND_YELLOW, textTransform: "uppercase" }}>
           {part}
         </Box>
       ) : (

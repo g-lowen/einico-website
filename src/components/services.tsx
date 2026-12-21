@@ -11,7 +11,7 @@ export const Services = () => {
 
   return (
     <Box
-      sx={{ display: "flex", flexDirection: "column", gap: { xs: 8, md: 14 } }}
+      sx={{ display: "flex", flexDirection: "column", gap: { xs: 6, md: 10 } }}
     >
       <PageMeta title={meta.services.title} description={meta.services.description} />
       <Hero title={text.hero.title} subtitle={text.hero.subtitle} />

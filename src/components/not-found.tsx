@@ -9,7 +9,7 @@ export default function NotFound() {
   const { notFound: text, meta } = useText();
 
   return (
-    <Box sx={{ flexGrow: 1, display: "flex", flexDirection: "column", gap: { xs: 6, md: 10 } }}>
+    <Box sx={{ flexGrow: 1, display: "flex", flexDirection: "column", gap: { xs: 5, md: 8 } }}>
       <PageMeta title={meta.notFound.title} description={meta.notFound.description} noindex />
 
       <Box>

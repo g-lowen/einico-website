@@ -8,11 +8,11 @@ export const Contact = () => {
   const { contact: text, company, meta } = useText();
 
   return (
-    <Box sx={{ flexGrow: 1, display: "flex", flexDirection: "column", gap: { xs: 6, md: 10 } }}>
+    <Box sx={{ flexGrow: 1, display: "flex", flexDirection: "column", gap: { xs: 5, md: 8 } }}>
       <PageMeta title={meta.contact.title} description={meta.contact.description} />
 
       <Box>
-        <Hero title={text.hero.title} subtitle={text.hero.subtitle} />
+        <Hero title={text.hero.title} subtitle={text.hero.subtitle} hideTitle />
         <Box sx={{ textAlign: "center", paddingInline: 2, mt: 2 }}>
           <Link href={`mailto:${company.email}`} underline="hover" variant="h5">
             {company.email}

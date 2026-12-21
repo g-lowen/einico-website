@@ -9,7 +9,7 @@ export const Home = () => {
 
   return (
     <Box
-      sx={{ display: "flex", flexDirection: "column", gap: { xs: 4, md: 12 } }}
+      sx={{ display: "flex", flexDirection: "column", gap: { xs: 4, md: 9 } }}
     >
       <PageMeta title={meta.home.title} description={meta.home.description} />
       <Hero title={text.hero.title} subtitle={text.hero.subtitle} />
