@@ -147,29 +147,14 @@
   },
   "contact": {
     "hero": {
-      "title": "Lorem ipsum",
-      "subtitle": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."
+      "title": "Contact",
+      "subtitle": "If you want to know more, please contact us at"
     },
-    "info": {
-      "title": "Contact Information",
-      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      "email": "Email",
-      "phone": "Phone",
-      "address": "Address"
-    },
-    "form": {
-      "title": "Send us a Message",
-      "name": "Name",
-      "email": "Email",
-      "subject": "Subject",
-      "message": "Message",
-      "submit": "Send Message"
-    }
+    "bannerImageAlt": "Snow-covered branches with a single green leaf"
   },
   "footer": {
     "tagline": "Expert consulting services to boost your performance and innovation.",
     "contactTitle": "Contact",
-    "contactLink": "Send us a message",
     "copyright": "Einico AB. All rights reserved."
   },
   "notFound": {
@@ -179,14 +164,6 @@
   },
   "company": {
     "name": "Einico AB",
-    "email": "info@einico.com",
-    "phone": "+46 123 456 789",
-    "phoneHref": "tel:+46123456789",
-    "address": [
-      "Einico AB",
-      "Storgatan 123",
-      "111 22 Stockholm",
-      "Sweden"
-    ]
+    "email": "info@einico.com"
   }
 }

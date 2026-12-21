@@ -1,10 +1,9 @@
 import { Box, Typography, Link, Grid } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
 
 interface FooterLinkColumnProps {
   title: string;
-  /** Use `to` for pages on this site, `href` for mailto:, tel: or external links. */
-  links: Array<{ label: string } & ({ to: string } | { href: string })>;
+  /** mailto:, tel: or external links. */
+  links: Array<{ label: string; href: string }>;
 }
 
 export const FooterLinkColumn = ({ title, links }: FooterLinkColumnProps) => {
@@ -14,28 +13,11 @@ export const FooterLinkColumn = ({ title, links }: FooterLinkColumnProps) => {
         {title}
       </Typography>
       <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-        {links.map((link) =>
-          "to" in link ? (
-            <Link
-              key={link.label}
-              component={RouterLink}
-              to={link.to}
-              color="grey.400"
-              underline="hover"
-            >
-              {link.label} →
-            </Link>
-          ) : (
-            <Link
-              key={link.label}
-              href={link.href}
-              color="grey.400"
-              underline="hover"
-            >
-              {link.label}
-            </Link>
-          ),
-        )}
+        {links.map((link) => (
+          <Link key={link.label} href={link.href} color="grey.400" underline="hover">
+            {link.label}
+          </Link>
+        ))}
       </Box>
     </Grid>
   );

@@ -28,8 +28,6 @@ export const Footer = () => {
             title={footer.contactTitle}
             links={[
               { label: company.email, href: `mailto:${company.email}` },
-              { label: company.phone, href: company.phoneHref },
-              { label: footer.contactLink, to: "/contact" },
             ]}
           />
         </Grid>

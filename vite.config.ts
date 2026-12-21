@@ -18,7 +18,6 @@ const seo = (): Plugin => ({
     const image = `${SITE_URL}/og-image.jpg`;
 
     // Structured data for search engines.
-    // TODO: add email, telephone and address once the real details are in en.json.
     const organization = {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
@@ -27,6 +26,7 @@ const seo = (): Plugin => ({
       logo: `${SITE_URL}/logo.svg`,
       image,
       description: home.description,
+      email: en.company.email,
     };
 
     const meta = (attr: "name" | "property", key: string, content: string) => ({

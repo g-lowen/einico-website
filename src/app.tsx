@@ -18,7 +18,13 @@ export const App = () => {
       <SkipLink />
       <Header />
       {/* tabIndex -1 lets the skip link move keyboard focus here. */}
-      <Box component="main" id={MAIN_CONTENT_ID} tabIndex={-1} sx={{ outline: "none" }}>
+      <Box
+        component="main"
+        id={MAIN_CONTENT_ID}
+        tabIndex={-1}
+        // Fills the space between header and footer, so pages can push content down.
+        sx={{ outline: "none", flexGrow: 1, display: "flex", flexDirection: "column" }}
+      >
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
