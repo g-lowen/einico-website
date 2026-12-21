@@ -2,6 +2,7 @@ import { Box, Container, Divider, Grid, Typography } from "@mui/material";
 import { FooterLinkColumn } from "./footer-link-column";
 import { FooterInfoColumn } from "./footer-info-column";
 import { useText } from "../../i18n";
+import { BrandName } from "../brand-name";
 
 export const Footer = () => {
   const { footer, company } = useText();
@@ -39,7 +40,7 @@ export const Footer = () => {
           }}
         >
           <Typography variant="body2" color="grey.400">
-            &copy; {new Date().getFullYear()} {footer.copyright}
+            &copy; {new Date().getFullYear()} <BrandName text={footer.copyright} />
           </Typography>
         </Box>
       </Container>

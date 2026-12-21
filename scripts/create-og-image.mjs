@@ -9,11 +9,11 @@ const HEIGHT = 630;
 const PHOTO = "originals/Einico_vinterskrud_3.jpg";
 const OUTPUT = "public/og-image.jpg";
 
-// Use the brighter dark-mode gold so the logo stands out on the dark photo.
-const logoSvg = (await readFile("public/logo.svg", "utf8"))
-  .replace("#8C6A23", "#B8923A")
-  .replace("#C9A24A", "#E6CC7A")
-  .replace("#A8832F", "#C9A24A");
+// Use the bright dark-mode yellow so the logo stands out on the dark photo.
+const logoSvg = (await readFile("public/logo.svg", "utf8")).replace(
+  "#B38600",
+  "#FFC000"
+);
 
 const logo = await sharp(Buffer.from(logoSvg), { density: 600 })
   .resize({ width: 760 })

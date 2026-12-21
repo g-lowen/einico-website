@@ -8,10 +8,12 @@ import { Footer } from "./components/footer/footer";
 import NotFound from "./components/not-found";
 import { ScrollToTop } from "./components/scroll-to-top";
 import { MAIN_CONTENT_ID, SkipLink } from "./components/skip-link";
+import { FaviconSync } from "./components/favicon-sync";
 
 export const App = () => {
   return (
     <BrowserRouter>
+      <FaviconSync />
       <ScrollToTop />
       <SkipLink />
       <Header />

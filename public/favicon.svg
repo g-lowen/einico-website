@@ -1,20 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 110">
-  <defs>
-    <linearGradient id="gold" x1="0" y1="0" x2="110" y2="110" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#9A7526" />
-      <stop offset="0.6" stop-color="#C9A24A" />
-      <stop offset="1" stop-color="#A8832F" />
-    </linearGradient>
-    <path id="petal" d="M0 -14 Q13 -33 0 -54 Q-13 -33 0 -14 Z" />
-  </defs>
-  <g fill="url(#gold)" transform="translate(55 55)">
-    <use href="#petal" />
-    <use href="#petal" transform="rotate(45)" />
-    <use href="#petal" transform="rotate(90)" />
-    <use href="#petal" transform="rotate(135)" />
-    <use href="#petal" transform="rotate(180)" />
-    <use href="#petal" transform="rotate(225)" />
-    <use href="#petal" transform="rotate(270)" />
-    <use href="#petal" transform="rotate(315)" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+  <style>
+    path { fill: #B38600; }
+    @media (prefers-color-scheme: dark) {
+      path { fill: #FFC000; }
+    }
+  </style>
+  <path d="M10 0H50V12H24V24H46V36H24V48H50V60H10Z" />
 </svg>
