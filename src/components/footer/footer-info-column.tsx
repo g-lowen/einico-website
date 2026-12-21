@@ -10,7 +10,7 @@ export const FooterInfoColumn = ({ title, content }: FooterInfoColumnProps) => {
 
   return (
     <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-      <Typography variant="h6" gutterBottom fontWeight="bold">
+      <Typography variant="h6" component="h2" gutterBottom fontWeight="bold">
         {title}
       </Typography>
       {lines.map((line, index) => (

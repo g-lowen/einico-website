@@ -8,7 +8,6 @@ export const Home = () => {
 
   return (
     <Box
-      component="main"
       sx={{ display: "flex", flexDirection: "column", gap: { xs: 4, md: 12 } }}
     >
       <Hero title={text.hero.title} subtitle={text.hero.subtitle} />

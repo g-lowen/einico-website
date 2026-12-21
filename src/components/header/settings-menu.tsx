@@ -3,80 +3,102 @@ import {
   ToggleButton,
   useColorScheme,
   Box,
-  Button,
   Drawer,
   Typography,
   Stack,
   Divider,
   IconButton,
 } from "@mui/material";
-import { useState } from "react";
-import { useText } from "../../i18n";
+import CloseIcon from "@mui/icons-material/Close";
+import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
+import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
+import SettingsBrightnessOutlinedIcon from "@mui/icons-material/SettingsBrightnessOutlined";
+import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
+import { useId, useState, type ReactNode } from "react";
+import { useText, type Texts } from "../../i18n";
+
+const SETTINGS_ID = "settings-menu";
 
 export const SettingsMenu = () => {
   const [open, setOpen] = useState(false);
   const text = useText().nav;
 
-  const toggleDrawer = (newOpen: boolean) => () => {
-    setOpen(newOpen);
-  };
-
   return (
     <>
-      <Button
-        onClick={toggleDrawer(true)}
-        sx={{
-          fontSize: 24,
-        }}
+      <IconButton
+        onClick={() => setOpen(true)}
+        aria-label={text.openSettings}
+        aria-expanded={open}
+        aria-controls={SETTINGS_ID}
+        color="inherit"
+        edge="end"
       >
-        ⚙️
-      </Button>
-      <Drawer open={open} onClose={toggleDrawer(false)} anchor="right">
-        <Box role="presentation" sx={{ width: 250 }}>
+        <SettingsOutlinedIcon />
+      </IconButton>
+      <Drawer id={SETTINGS_ID} open={open} onClose={() => setOpen(false)} anchor="right">
+        <Box sx={{ width: 280 }}>
           <Stack
             alignItems="center"
             direction="row"
             justifyContent="space-between"
             padding={1}
           >
-            <Typography variant="h6">{text.settings}</Typography>
-            <IconButton onClick={toggleDrawer(false)} size="small">
-              ❌
+            <Typography variant="h6" component="h2" sx={{ pl: 1 }}>
+              {text.settings}
+            </Typography>
+            <IconButton onClick={() => setOpen(false)} aria-label={text.closeSettings}>
+              <CloseIcon />
             </IconButton>
           </Stack>
           <Divider />
-          <Stack padding={1} spacing={2}>
-            <Typography variant="subtitle1">{text.mode}</Typography>
-            <Mode />
-          </Stack>
+          <Box sx={{ p: 2 }}>
+            <Mode text={text} />
+          </Box>
         </Box>
       </Drawer>
     </>
   );
 };
 
-const Mode = () => {
+type ColorMode = "light" | "dark" | "system";
+
+const Mode = ({ text }: { text: Texts["nav"] }) => {
   const { mode, setMode } = useColorScheme();
+  const labelId = useId();
+
+  const options: Array<{ value: ColorMode; label: string; icon: ReactNode }> = [
+    { value: "light", label: text.modeLight, icon: <LightModeOutlinedIcon fontSize="small" /> },
+    { value: "system", label: text.modeSystem, icon: <SettingsBrightnessOutlinedIcon fontSize="small" /> },
+    { value: "dark", label: text.modeDark, icon: <DarkModeOutlinedIcon fontSize="small" /> },
+  ];
 
   return (
-    <ToggleButtonGroup
-      exclusive
-      fullWidth
-      onChange={(_event, newMode: "light" | "dark" | "system") => {
-        setMode(newMode);
-      }}
-      size="medium"
-      value={mode}
-    >
-      <ToggleButton value="dark" disabled={mode === "dark"}>
-        🌙
-      </ToggleButton>
-      <ToggleButton value="system" disabled={mode === "system"}>
-        ⚙️
-      </ToggleButton>
-      <ToggleButton value="light" disabled={mode === "light"}>
-        ☀️
-      </ToggleButton>
-    </ToggleButtonGroup>
+    <>
+      <Typography id={labelId} variant="subtitle1" component="h3" gutterBottom>
+        {text.mode}
+      </Typography>
+      <ToggleButtonGroup
+        exclusive
+        fullWidth
+        aria-labelledby={labelId}
+        // Clicking the selected option again sends null; keep the current mode then.
+        onChange={(_event, newMode: ColorMode | null) => {
+          if (newMode) setMode(newMode);
+        }}
+        size="small"
+        value={mode ?? "system"}
+      >
+        {options.map((option) => (
+          <ToggleButton
+            key={option.value}
+            value={option.value}
+            sx={{ flexDirection: "column", gap: 0.5, textTransform: "none" }}
+          >
+            {option.icon}
+            {option.label}
+          </ToggleButton>
+        ))}
+      </ToggleButtonGroup>
+    </>
   );
 };

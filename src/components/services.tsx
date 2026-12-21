@@ -10,7 +10,6 @@ export const Services = () => {
 
   return (
     <Box
-      component="main"
       sx={{ display: "flex", flexDirection: "column", gap: { xs: 8, md: 14 } }}
     >
       <Hero title={text.hero.title} subtitle={text.hero.subtitle} />

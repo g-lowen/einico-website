@@ -5,7 +5,17 @@
     "contact": "Contact",
     "menu": "Menu",
     "settings": "Settings",
-    "mode": "Mode"
+    "mode": "Mode",
+    "skipToContent": "Skip to content",
+    "mainMenu": "Main menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "openSettings": "Open settings",
+    "closeSettings": "Close settings",
+    "modeDark": "Dark",
+    "modeSystem": "System",
+    "modeLight": "Light",
+    "homeLink": "Einico, home"
   },
   "home": {
     "hero": {

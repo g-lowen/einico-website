@@ -7,7 +7,6 @@ export default function NotFound() {
 
   return (
     <Box
-      component="main"
       sx={{ textAlign: "center", paddingBlock: { xs: 8, md: 16 }, paddingInline: 2 }}
     >
       <Typography variant="h3" component="h1" fontWeight="bold" gutterBottom>

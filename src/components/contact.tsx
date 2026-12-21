@@ -14,7 +14,7 @@ export const Contact = () => {
   const { contact: text, company } = useText();
 
   return (
-    <main>
+    <>
       <Hero title={text.hero.title} subtitle={text.hero.subtitle} />
 
       <Container maxWidth="lg" sx={{ paddingBlock: { xs: 4, md: 8 } }}>
@@ -105,6 +105,6 @@ export const Contact = () => {
           </Grid>
         </Grid>
       </Container>
-    </main>
+    </>
   );
 };
