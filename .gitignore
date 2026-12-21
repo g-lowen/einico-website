@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Full-size source images (optimized copies live in public/images)
+originals
+
+# Scratch files from the client
+temp

@@ -1,13 +1,16 @@
 import { Box, Container, Typography, Grid } from "@mui/material";
+import { ResponsiveImage } from "./responsive-image";
 
 interface ContentSectionProps {
   title?: string;
   description?: string[];
   imagePosition?: "left" | "right";
   image?: {
-    url: string;
+    /** Base name in public/images, e.g. "vinterskrud-1". */
+    name: string;
     alt: string;
     imageHeight?: number;
+    eager?: boolean;
   };
 }
 
@@ -21,13 +24,17 @@ export const ContentSection = ({
   const isImageLeft = imagePosition === "left";
 
   const imageElement = image ? (
-    <Box
-      component="img"
-      src={image.url}
+    <ResponsiveImage
+      name={image.name}
       alt={image.alt}
+      eager={image.eager}
+      // Half of the lg container (1200px) on desktop, full width on mobile.
+      sizes={hasTextLayout ? "(min-width: 900px) 600px, 100vw" : "100vw"}
       sx={{
         width: "100%",
-        height: image?.imageHeight ?? 300,
+        height: hasTextLayout
+          ? { xs: 220, sm: 300 }
+          : { xs: 240, md: image.imageHeight ?? 400 },
         objectFit: "cover",
         borderRadius: hasTextLayout ? 2 : 0,
         display: "block",
@@ -49,7 +56,7 @@ export const ContentSection = ({
         </Typography>
       )}
       {description?.map((paragraph, index) => (
-        <Typography key={index} variant="body1">
+        <Typography key={index} variant="body1" sx={{ mb: 2 }}>
           {paragraph}
         </Typography>
       ))}
@@ -60,9 +67,10 @@ export const ContentSection = ({
     <Container maxWidth="lg">
       <Grid
         container
-        spacing={4}
+        spacing={{ xs: 2, md: 4 }}
         alignItems="center"
-        direction={hasTextLayout && !isImageLeft ? "row-reverse" : "row"}
+        // On mobile both items are full width, so the image always comes first.
+        direction={{ xs: "row", md: isImageLeft ? "row" : "row-reverse" }}
       >
         {imageBox}
         {textContent}

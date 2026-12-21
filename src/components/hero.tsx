@@ -10,16 +10,15 @@ export const Hero = ({ title, subtitle }: HeroProps) => {
     <Box
       sx={{
         paddingTop: { xs: 4, md: 8 },
+        overflowWrap: "break-word",
         textAlign: "center",
       }}
     >
       <Container maxWidth="md">
-        <Typography variant="h2" gutterBottom fontWeight="bold">
+        <Typography variant="h3" fontWeight="bold" sx={{ mb: 1.5 }}>
           {title}
         </Typography>
-        <Typography variant="h5" gutterBottom>
-          {subtitle}
-        </Typography>
+        <Typography variant="h5">{subtitle}</Typography>
       </Container>
     </Box>
   );

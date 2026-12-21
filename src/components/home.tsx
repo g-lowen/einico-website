@@ -21,8 +21,9 @@ export const Home = () => {
         ]}
         imagePosition="left"
         image={{
-          url: "/Einico_vinterskrud_2.jpg",
+          name: "vinterskrud-2",
           alt: "Strategic Planning",
+          eager: true,
         }}
       />
       <ContentSection
@@ -33,13 +34,13 @@ export const Home = () => {
         ]}
         imagePosition="right"
         image={{
-          url: "/Einico_vinterskrud_1.jpg",
+          name: "vinterskrud-1",
           alt: "Digital Transformation",
         }}
       />
       <ContentSection
         image={{
-          url: "/Einico_vinterskrud_3.jpg",
+          name: "vinterskrud-3",
           alt: "Full width image",
           imageHeight: 400,
         }}
