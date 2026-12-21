@@ -160,7 +160,8 @@
   "notFound": {
     "title": "Page not found",
     "text": "The page you're looking for doesn't exist.",
-    "link": "Go back home"
+    "link": "Go back home",
+    "bannerImageAlt": "Snow-covered branches with a single green leaf"
   },
   "company": {
     "name": "Einico AB",
