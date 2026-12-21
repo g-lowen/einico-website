@@ -1,0 +1,163 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "contact": "Contact",
+    "menu": "Menu",
+    "settings": "Settings",
+    "mode": "Mode"
+  },
+  "home": {
+    "hero": {
+      "title": "Boost Your Business",
+      "subtitle": "Expert consulting services to boost your performance and innovation"
+    },
+    "services": {
+      "title": "Services",
+      "paragraphs": [
+        "Einico AB provides advisory services to wood pulping industries and biorefineries.",
+        "Particularly, we bring value to your projects in developing processes and applications related to environmental solutions, by-products and heat recovery."
+      ],
+      "link": "See all services",
+      "imageAlt": "Snow-covered spruce trees against a pale winter sky"
+    },
+    "about": {
+      "title": "About us",
+      "paragraphs": [
+        "Einico AB is a small independent consultant company. The competencies are brought from 42 years of working life experience in biomass refining industries.",
+        "We can offer process studies, training, risk analyses and pre-feasibility studies."
+      ],
+      "imageAlt": "Snow-laden pine tree seen from below"
+    },
+    "bannerImageAlt": "Snow-covered branches with a single green leaf"
+  },
+  "services": {
+    "hero": {
+      "title": "Basic Engineering Services",
+      "subtitle": "Process know-how for pulp and paper mills and biorefineries"
+    },
+    "columns": [
+      {
+        "title": "Processes",
+        "groups": [
+          {
+            "title": "Sulfur-sodium balances P&P",
+            "items": [
+              "CNCG and DNCG handling systems",
+              "Scrubber solutions",
+              "Mill internal sulfuric acid",
+              "White liquor oxidation"
+            ]
+          },
+          {
+            "title": "Condensate treatment P&P",
+            "items": [
+              "Methanol stripping",
+              "Methanol distillation"
+            ]
+          },
+          {
+            "title": "Energy (heat) P&P",
+            "items": [
+              "Blow steam heat recovery",
+              "Heaters, coolers, reboilers"
+            ]
+          },
+          {
+            "title": "By-products P&P",
+            "items": [
+              "Turpentine"
+            ]
+          },
+          {
+            "title": "Biorefining industries",
+            "items": [
+              "Hydrolysis processes",
+              "Steam explosion",
+              "Furfural recovery"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Tasks",
+        "groups": [
+          {
+            "title": "Balances",
+            "items": [
+              "Process outline (basic PI&D)",
+              "Material balances",
+              "Heat balances"
+            ]
+          },
+          {
+            "title": "Risk analysis",
+            "items": [
+              "HAZOP",
+              "ATEX"
+            ]
+          },
+          {
+            "title": "Equipment",
+            "items": [
+              "Dimensioning criteria for equipment",
+              "Inquiries to vendors"
+            ]
+          },
+          {
+            "title": "Feasibility",
+            "items": [
+              "Profitability estimation"
+            ]
+          }
+        ]
+      }
+    ],
+    "bannerImageAlt": "Snow-covered branches with a single green leaf",
+    "dividerImageAlt": "Snow-laden spruce trees in front of bare birches"
+  },
+  "contact": {
+    "hero": {
+      "title": "Lorem ipsum",
+      "subtitle": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."
+    },
+    "info": {
+      "title": "Contact Information",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address"
+    },
+    "form": {
+      "title": "Send us a Message",
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "submit": "Send Message"
+    }
+  },
+  "footer": {
+    "tagline": "Expert consulting services to boost your performance and innovation.",
+    "contactTitle": "Contact",
+    "contactLink": "Send us a message",
+    "copyright": "Einico AB. All rights reserved."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you're looking for doesn't exist.",
+    "link": "Go back home"
+  },
+  "company": {
+    "name": "Einico AB",
+    "email": "info@einico.com",
+    "phone": "+46 123 456 789",
+    "phoneHref": "tel:+46123456789",
+    "address": [
+      "Einico AB",
+      "Storgatan 123",
+      "111 22 Stockholm",
+      "Sweden"
+    ]
+  }
+}

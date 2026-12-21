@@ -13,12 +13,17 @@ import {
 } from "@mui/material";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useText, type Texts } from "../../i18n";
 
-const navItems = ["Home", "Contact"];
+const navItems: Array<{ labelKey: keyof Texts["nav"]; path: string }> = [
+  { labelKey: "home", path: "/" },
+  { labelKey: "services", path: "/services" },
+  { labelKey: "contact", path: "/contact" },
+];
 
 export const Navigation = () => {
   return (
-    <Box sx={{ flex: 1, display: "flex" }}>
+    <Box sx={{ display: "flex" }}>
       <Mobile />
       <DeskTop />
     </Box>
@@ -29,7 +34,7 @@ const DeskTop = () => {
   return (
     <List sx={{ display: { xs: "none", md: "flex" } }}>
       {navItems.map((item) => (
-        <ListItem item={item} key={item} />
+        <ListItem {...item} key={item.labelKey} />
       ))}
     </List>
   );
@@ -37,6 +42,7 @@ const DeskTop = () => {
 
 const Mobile = () => {
   const [open, setOpen] = useState(false);
+  const text = useText().nav;
 
   const toggleDrawer = (newOpen: boolean) => () => {
     setOpen(newOpen);
@@ -61,7 +67,7 @@ const Mobile = () => {
             justifyContent="space-between"
             padding={1}
           >
-            <Typography variant="h6">Menu</Typography>
+            <Typography variant="h6">{text.menu}</Typography>
             <IconButton onClick={toggleDrawer(false)} size="small">
               ❌
             </IconButton>
@@ -69,7 +75,7 @@ const Mobile = () => {
           <Divider />
           <List>
             {navItems.map((item) => (
-              <ListItem item={item} key={item} onToggle={setOpen} />
+              <ListItem {...item} key={item.labelKey} onToggle={setOpen} />
             ))}
           </List>
         </Box>
@@ -79,14 +85,16 @@ const Mobile = () => {
 };
 
 const ListItem = ({
-  item,
+  labelKey,
+  path,
   onToggle,
 }: {
-  item: string;
+  labelKey: keyof Texts["nav"];
+  path: string;
   onToggle?: (newOpen: boolean) => void;
 }) => {
   const location = useLocation();
-  const path = item === "Home" ? "/" : `/${item.toLowerCase()}`;
+  const label = useText().nav[labelKey];
   const isSelected = location.pathname === path;
 
   return (
@@ -96,9 +104,9 @@ const ListItem = ({
         selected={isSelected}
         to={path}
         onClick={() => onToggle?.(false)}
-        sx={{ "&.Mui-selected": { color: "primary.main" } }}
+        sx={{ whiteSpace: "nowrap", "&.Mui-selected": { color: "primary.main" } }}
       >
-        <ListItemText primary={item} />
+        <ListItemText primary={label} />
       </ListItemButton>
     </MuiListItem>
   );

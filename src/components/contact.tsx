@@ -5,90 +5,89 @@ import {
   Grid,
   TextField,
   Button,
+  Link,
 } from "@mui/material";
 import { Hero } from "./hero";
+import { useText } from "../i18n";
 
 export const Contact = () => {
+  const { contact: text, company } = useText();
+
   return (
     <main>
-      <Hero
-        title="Get in Touch"
-        subtitle="We'd love to hear from you. Let's discuss how we can help your business grow."
-      />
+      <Hero title={text.hero.title} subtitle={text.hero.subtitle} />
 
-      <Container maxWidth="lg" sx={{ paddingBlock: 8 }}>
+      <Container maxWidth="lg" sx={{ paddingBlock: { xs: 4, md: 8 } }}>
         <Grid container spacing={6}>
           <Grid size={{ xs: 12, md: 6 }}>
-            <Typography variant="h4" gutterBottom fontWeight="bold">
-              Contact Information
+            <Typography variant="h4" component="h2" gutterBottom fontWeight="bold">
+              {text.info.title}
             </Typography>
-            <Typography variant="body1" color="text.secondary" paragraph>
-              Have a question or want to work together? Fill out the form or
-              reach out directly.
+            <Typography variant="body1" color="text.secondary">
+              {text.info.text}
             </Typography>
 
             <Box
               sx={{ mt: 4, display: "flex", flexDirection: "column", gap: 3 }}
             >
               <Box>
-                <Typography variant="h6" gutterBottom fontWeight="bold">
-                  Email
+                <Typography variant="h6" component="h3" gutterBottom fontWeight="bold">
+                  {text.info.email}
                 </Typography>
-                <Typography variant="body1" color="text.secondary">
-                  info@einico.com
-                </Typography>
+                <Link href={`mailto:${company.email}`} underline="hover">
+                  {company.email}
+                </Link>
               </Box>
 
               <Box>
-                <Typography variant="h6" gutterBottom fontWeight="bold">
-                  Phone
+                <Typography variant="h6" component="h3" gutterBottom fontWeight="bold">
+                  {text.info.phone}
                 </Typography>
-                <Typography variant="body1" color="text.secondary">
-                  +46 123 456 789
-                </Typography>
+                <Link href={company.phoneHref} underline="hover">
+                  {company.phone}
+                </Link>
               </Box>
 
               <Box>
-                <Typography variant="h6" gutterBottom fontWeight="bold">
-                  Address
+                <Typography variant="h6" component="h3" gutterBottom fontWeight="bold">
+                  {text.info.address}
                 </Typography>
-                <Typography variant="body1" color="text.secondary">
-                  Einico AB
-                  <br />
-                  Storgatan 123
-                  <br />
-                  111 22 Stockholm
-                  <br />
-                  Sweden
+                <Typography variant="body1" color="text.secondary" component="address" fontStyle="normal">
+                  {company.address.map((line) => (
+                    <Box component="span" key={line} sx={{ display: "block" }}>
+                      {line}
+                    </Box>
+                  ))}
                 </Typography>
               </Box>
             </Box>
           </Grid>
 
           <Grid size={{ xs: 12, md: 6 }}>
-            <Typography variant="h4" gutterBottom fontWeight="bold">
-              Send us a Message
+            <Typography variant="h4" component="h2" gutterBottom fontWeight="bold">
+              {text.form.title}
             </Typography>
+            {/* TODO (Phase 5): connect the form to a form service. */}
             <Box
               component="form"
               sx={{ display: "flex", flexDirection: "column", gap: 3, mt: 3 }}
             >
-              <TextField label="Name" variant="outlined" fullWidth required />
+              <TextField label={text.form.name} variant="outlined" fullWidth required />
               <TextField
-                label="Email"
+                label={text.form.email}
                 variant="outlined"
                 type="email"
                 fullWidth
                 required
               />
               <TextField
-                label="Subject"
+                label={text.form.subject}
                 variant="outlined"
                 fullWidth
                 required
               />
               <TextField
-                label="Message"
+                label={text.form.message}
                 variant="outlined"
                 multiline
                 rows={6}
@@ -100,7 +99,7 @@ export const Contact = () => {
                 size="large"
                 sx={{ alignSelf: "flex-start" }}
               >
-                Send Message
+                {text.form.submit}
               </Button>
             </Box>
           </Grid>

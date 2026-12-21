@@ -1,11 +1,24 @@
-import { Link } from "react-router-dom";
+import { Link as RouterLink } from "react-router-dom";
+import { Box, Link, Typography } from "@mui/material";
+import { useText } from "../i18n";
 
 export default function NotFound() {
+  const text = useText().notFound;
+
   return (
-    <div>
-      <h1>404 - Page Not Found</h1>
-      <p>The page you're looking for doesn't exist.</p>
-      <Link to="/">Go back home</Link>
-    </div>
+    <Box
+      component="main"
+      sx={{ textAlign: "center", paddingBlock: { xs: 8, md: 16 }, paddingInline: 2 }}
+    >
+      <Typography variant="h3" component="h1" fontWeight="bold" gutterBottom>
+        {text.title}
+      </Typography>
+      <Typography variant="body1" gutterBottom>
+        {text.text}
+      </Typography>
+      <Link component={RouterLink} to="/" underline="hover">
+        {text.link}
+      </Link>
+    </Box>
   );
 }

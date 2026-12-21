@@ -7,9 +7,10 @@ import { Logo } from "../logo";
 export const Header = () => {
   return (
     <AppBar color="inherit" position="static" elevation={0}>
-      <Toolbar sx={{ display: "flex" }}>
+      {/* Equal side columns keep the logo centered whatever the menu's width. */}
+      <Toolbar sx={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 2 }}>
         <Navigation />
-        <Box sx={{ flex: 1, display: "flex", justifyContent: "center" }}>
+        <Box sx={{ display: "flex", justifyContent: "center" }}>
           <Box
             component={Link}
             to="/"
@@ -19,7 +20,7 @@ export const Header = () => {
             <Logo sx={{ height: { xs: 40, md: 52 } }} />
           </Box>
         </Box>
-        <Box sx={{ flex: 1, display: "flex", justifyContent: "flex-end" }}>
+        <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
           <SettingsMenu />
         </Box>
       </Toolbar>

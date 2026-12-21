@@ -2,3 +2,10 @@
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
 }
 
+
+/* Keep the footer at the bottom of the screen on short pages. */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

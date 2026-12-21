@@ -11,9 +11,11 @@ import {
   IconButton,
 } from "@mui/material";
 import { useState } from "react";
+import { useText } from "../../i18n";
 
 export const SettingsMenu = () => {
   const [open, setOpen] = useState(false);
+  const text = useText().nav;
 
   const toggleDrawer = (newOpen: boolean) => () => {
     setOpen(newOpen);
@@ -37,17 +39,15 @@ export const SettingsMenu = () => {
             justifyContent="space-between"
             padding={1}
           >
-            <Typography variant="h6">Settings</Typography>
+            <Typography variant="h6">{text.settings}</Typography>
             <IconButton onClick={toggleDrawer(false)} size="small">
               ❌
             </IconButton>
           </Stack>
           <Divider />
           <Stack padding={1} spacing={2}>
-            <Typography variant="subtitle1">Mode</Typography>
+            <Typography variant="subtitle1">{text.mode}</Typography>
             <Mode />
-            <Typography variant="subtitle1">Language</Typography>
-            <Language />
           </Stack>
         </Box>
       </Drawer>
@@ -76,33 +76,6 @@ const Mode = () => {
       </ToggleButton>
       <ToggleButton value="light" disabled={mode === "light"}>
         ☀️
-      </ToggleButton>
-    </ToggleButtonGroup>
-  );
-};
-
-const Language = () => {
-  // TODO: Add language context/provider
-  const [language, setLanguage] = useState<"en" | "sv" | "fi">("en");
-
-  return (
-    <ToggleButtonGroup
-      exclusive
-      fullWidth
-      onChange={(_event, newLanguage: "en" | "sv" | "fi") => {
-        setLanguage(newLanguage);
-      }}
-      size="medium"
-      value={language}
-    >
-      <ToggleButton value="en" disabled={language === "en"}>
-        🇬🇧
-      </ToggleButton>
-      <ToggleButton value="sv" disabled={language === "sv"}>
-        🇸🇪
-      </ToggleButton>
-      <ToggleButton value="fi" disabled={language === "fi"}>
-        🇫🇮
       </ToggleButton>
     </ToggleButtonGroup>
   );
