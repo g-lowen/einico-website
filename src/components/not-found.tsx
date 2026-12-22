@@ -12,14 +12,11 @@ export default function NotFound() {
     <Box sx={{ flexGrow: 1, display: "flex", flexDirection: "column", gap: { xs: 5, md: 8 } }}>
       <PageMeta title={meta.notFound.title} description={meta.notFound.description} noindex />
 
-      <Box>
-        <Hero title={text.title} subtitle={text.text} />
-        <Box sx={{ textAlign: "center", paddingInline: 2, mt: 2 }}>
-          <Link component={RouterLink} to="/" underline="hover" variant="h5">
-            {text.link}
-          </Link>
-        </Box>
-      </Box>
+      <Hero title={text.title} subtitle={text.text}>
+        <Link component={RouterLink} to="/" underline="always" variant="h5" color="inherit">
+          {text.link}
+        </Link>
+      </Hero>
 
       {/* On short screens the photo sits right on top of the footer. */}
       <Box sx={{ mt: "auto" }}>

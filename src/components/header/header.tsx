@@ -11,8 +11,7 @@ const HEADER_LINE = {
     content: '""',
     position: "absolute",
     bottom: 0,
-    // Full width, inset by the same padding as the toolbar.
-    insetInline: { xs: 16, sm: 24 },
+    insetInline: 0,
     height: 2,
     bgcolor: "grey.900",
   },

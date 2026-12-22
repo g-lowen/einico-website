@@ -14,7 +14,7 @@ export const FooterLinkColumn = ({ title, links }: FooterLinkColumnProps) => {
       </Typography>
       <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
         {links.map((link) => (
-          <Link key={link.label} href={link.href} color="grey.400" underline="hover">
+          <Link key={link.label} href={link.href} color="inherit" underline="hover">
             {link.label}
           </Link>
         ))}

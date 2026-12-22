@@ -16,8 +16,6 @@ export const Services = () => {
       <PageMeta title={meta.services.title} description={meta.services.description} />
       <Hero title={text.hero.title} subtitle={text.hero.subtitle} />
 
-      <ContentSection image={{ name: "vinterskrud-6", alt: text.dividerImageAlt, eager: true }} />
-
       <ServiceList title={processes.title} groups={processes.groups} />
 
       <ServiceList title={tasks.title} groups={tasks.groups} />

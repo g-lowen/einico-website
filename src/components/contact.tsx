@@ -11,14 +11,11 @@ export const Contact = () => {
     <Box sx={{ flexGrow: 1, display: "flex", flexDirection: "column", gap: { xs: 5, md: 8 } }}>
       <PageMeta title={meta.contact.title} description={meta.contact.description} />
 
-      <Box>
-        <Hero title={text.hero.title} subtitle={text.hero.subtitle} hideTitle />
-        <Box sx={{ textAlign: "center", paddingInline: 2, mt: 2 }}>
-          <Link href={`mailto:${company.email}`} underline="hover" variant="h5">
-            {company.email}
-          </Link>
-        </Box>
-      </Box>
+      <Hero title={text.hero.title} subtitle={text.hero.subtitle} hideTitle withImage={false}>
+        <Link href={`mailto:${company.email}`} underline="hover" variant="h5">
+          {company.email}
+        </Link>
+      </Hero>
 
       {/* On short screens the photo sits right on top of the footer. */}
       <Box sx={{ mt: "auto" }}>

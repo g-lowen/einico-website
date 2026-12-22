@@ -32,7 +32,6 @@
     "openSettings": "Open settings",
     "closeSettings": "Close settings",
     "modeDark": "Dark",
-    "modeSystem": "System",
     "modeLight": "Light",
     "homeLink": "Einico, home"
   },
@@ -63,7 +62,7 @@
   "services": {
     "hero": {
       "title": "Basic Engineering Services",
-      "subtitle": "Process know-how for pulp and paper mills and biorefineries"
+      "subtitle": "Lorem ipsum dolor sit amet, consectetur adipiscing elit"
     },
     "columns": [
       {
@@ -142,8 +141,7 @@
         ]
       }
     ],
-    "bannerImageAlt": "Snow-covered branches with a single green leaf",
-    "dividerImageAlt": "Snow-laden spruce trees in front of bare birches"
+    "bannerImageAlt": "Snow-covered branches with a single green leaf"
   },
   "contact": {
     "hero": {

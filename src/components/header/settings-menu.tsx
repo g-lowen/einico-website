@@ -12,7 +12,6 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
 import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
-import SettingsBrightnessOutlinedIcon from "@mui/icons-material/SettingsBrightnessOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import { useId, useState, type ReactNode } from "react";
 import { useText, type Texts } from "../../i18n";
@@ -60,15 +59,15 @@ export const SettingsMenu = () => {
   );
 };
 
-type ColorMode = "light" | "dark" | "system";
+type ColorMode = "light" | "dark";
 
 const Mode = ({ text }: { text: Texts["nav"] }) => {
-  const { mode, setMode } = useColorScheme();
+  // Until the visitor picks a mode, follow the device's setting and show which one that is.
+  const { mode, systemMode, setMode } = useColorScheme();
   const labelId = useId();
 
   const options: Array<{ value: ColorMode; label: string; icon: ReactNode }> = [
     { value: "light", label: text.modeLight, icon: <LightModeOutlinedIcon fontSize="small" /> },
-    { value: "system", label: text.modeSystem, icon: <SettingsBrightnessOutlinedIcon fontSize="small" /> },
     { value: "dark", label: text.modeDark, icon: <DarkModeOutlinedIcon fontSize="small" /> },
   ];
 
@@ -86,7 +85,7 @@ const Mode = ({ text }: { text: Texts["nav"] }) => {
           if (newMode) setMode(newMode);
         }}
         size="small"
-        value={mode ?? "system"}
+        value={(mode === "system" ? systemMode : mode) ?? "light"}
       >
         {options.map((option) => (
           <ToggleButton

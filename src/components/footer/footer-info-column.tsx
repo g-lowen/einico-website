@@ -15,7 +15,7 @@ export const FooterInfoColumn = ({ title, content }: FooterInfoColumnProps) => {
         <BrandName text={title} />
       </Typography>
       {lines.map((line, index) => (
-        <Typography key={index} variant="body2" color="grey.400">
+        <Typography key={index} variant="body2">
           {line}
         </Typography>
       ))}

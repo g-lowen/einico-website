@@ -2,7 +2,7 @@ import { Box, Container, Divider, Grid, Typography } from "@mui/material";
 import { FooterLinkColumn } from "./footer-link-column";
 import { FooterInfoColumn } from "./footer-info-column";
 import { useText } from "../../i18n";
-import { BrandName } from "../brand-name";
+import { BRAND_YELLOW, BrandName } from "../brand-name";
 
 export const Footer = () => {
   const { footer, company } = useText();
@@ -12,7 +12,8 @@ export const Footer = () => {
       component="footer"
       sx={{
         bgcolor: "grey.900",
-        color: "white",
+        // All footer text in the logo's yellow.
+        color: BRAND_YELLOW,
         paddingBlock: 6,
         marginTop: "auto",
       }}
@@ -37,7 +38,7 @@ export const Footer = () => {
             textAlign: "center",
           }}
         >
-          <Typography variant="body2" color="grey.400">
+          <Typography variant="body2">
             &copy; {new Date().getFullYear()} <BrandName text={footer.copyright} />
           </Typography>
         </Box>
