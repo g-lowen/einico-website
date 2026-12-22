@@ -5,7 +5,7 @@ import { BRAND_YELLOW, BRAND_YELLOW_ON_LIGHT } from "./brand-name";
 const faviconUrl = (color: string) =>
   "data:image/svg+xml," +
   encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><path fill="${color}" d="M10 0H50V12H24V24H46V36H24V48H50V60H10Z"/></svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><path fill="${color}" transform="translate(4.7 0)" d="M0 60L0 0L49.69 0L49.69 12.81L18.58 12.81L18.58 22.35L47.44 22.35L47.44 34.58L18.58 34.58L18.58 46.41L50.59 46.41L50.59 60L0 60Z"/></svg>`
   );
 
 /**
