@@ -8,14 +8,15 @@ import {
   responsiveFontSizes,
   ThemeProvider,
 } from "@mui/material";
-import { BRAND_YELLOW, BRAND_YELLOW_ON_LIGHT } from "./components/brand-name";
+import { BRAND_YELLOW } from "./components/brand-name";
 
 // responsiveFontSizes scales headings down on small screens.
 const theme = responsiveFontSizes(
   createTheme({
     colorSchemes: {
-      // Primary is the logo's yellow: a darker shade on white, the bright one on dark.
-      light: { palette: { primary: { main: BRAND_YELLOW_ON_LIGHT, contrastText: "#000" } } },
+      // Primary is the logo's yellow. On white it is darkened to an ochre that small
+      // text can use (5.8:1, WCAG AA); dark mode uses the bright yellow.
+      light: { palette: { primary: { main: "#806000" } } },
       dark: { palette: { primary: { main: BRAND_YELLOW, contrastText: "#000" } } },
     },
   })
