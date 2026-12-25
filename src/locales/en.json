@@ -62,7 +62,7 @@
   "services": {
     "hero": {
       "title": "Basic Engineering Services",
-      "subtitle": "Lorem ipsum dolor sit amet, consectetur adipiscing elit"
+      "subtitle": "Technical advisory services for wood pulping industries"
     },
     "columns": [
       {
@@ -79,31 +79,15 @@
           },
           {
             "title": "Condensate treatment P&P",
-            "items": [
-              "Methanol stripping",
-              "Methanol distillation"
-            ]
+            "items": ["Methanol stripping", "Methanol distillation"]
           },
           {
             "title": "Energy (heat) P&P",
-            "items": [
-              "Blow steam heat recovery",
-              "Heaters, coolers, reboilers"
-            ]
+            "items": ["Blow steam heat recovery", "Heaters, coolers, reboilers"]
           },
           {
             "title": "By-products P&P",
-            "items": [
-              "Turpentine"
-            ]
-          },
-          {
-            "title": "Biorefining industries",
-            "items": [
-              "Hydrolysis processes",
-              "Steam explosion",
-              "Furfural recovery"
-            ]
+            "items": ["Turpentine", "Furfural recovery"]
           }
         ]
       },
@@ -120,10 +104,7 @@
           },
           {
             "title": "Risk analysis",
-            "items": [
-              "HAZOP",
-              "ATEX"
-            ]
+            "items": ["HAZOP", "ATEX"]
           },
           {
             "title": "Equipment",
@@ -134,9 +115,7 @@
           },
           {
             "title": "Feasibility",
-            "items": [
-              "Profitability estimation"
-            ]
+            "items": ["Profitability estimation"]
           }
         ]
       }
